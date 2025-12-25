@@ -19,12 +19,14 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const res = await fetch("/api/auth/login", {  // Uses proxy — no hardcoded localhost
+      // Use live backend URL from .env (VITE_API_URL)
+      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000"; // Fallback for local dev
+      const res = await fetch(`${apiUrl}/api/auth/login`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email, password })
+        body: JSON.stringify({ email, password }),
       });
 
       const data = await res.json();
@@ -39,7 +41,7 @@ const Login = () => {
       localStorage.setItem("token", data.token);
       localStorage.setItem("role", data.user.role);
 
-      // Redirect to intended page or dashboard
+      // Redirect to the page user was trying to access, or dashboard
       const from = location.state?.from?.pathname || "/dashboard";
       navigate(from, { replace: true });
     } catch (err) {
@@ -97,8 +99,8 @@ const Login = () => {
           <a href="#" className="forgot">Forgot Password?</a>
         </div>
 
-        <button 
-          className="login-btn" 
+        <button
+          className="login-btn"
           onClick={handleLogin}
           disabled={loading}
         >

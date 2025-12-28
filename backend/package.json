@@ -1,6 +1,6 @@
 {
   "name": "backend",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "SITCA 2025 Backend - Cricket League",
   "main": "index.js",
   "type": "commonjs",

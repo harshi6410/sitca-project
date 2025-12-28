@@ -5,8 +5,8 @@
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js",
+    "start": "prisma generate && node index.js",
+    "dev": "prisma generate && nodemon index.js",
     "prisma": "prisma"
   },
   "dependencies": {

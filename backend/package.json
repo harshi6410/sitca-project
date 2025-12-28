@@ -1,7 +1,7 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "Cricket League Backend",
+  "description": "SITCA 2025 Backend - Cricket League",
   "main": "index.js",
   "type": "commonjs",
   "scripts": {

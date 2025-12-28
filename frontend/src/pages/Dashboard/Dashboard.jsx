@@ -1,4 +1,4 @@
-// Dashboard.jsx - Clean & Fixed Layout
+// Dashboard.jsx - Updated for Live Backend URL
 import React, { useEffect, useState } from "react";
 import "./Dashboard.css";
 import { useNavigate } from "react-router-dom";
@@ -33,13 +33,19 @@ const Dashboard = () => {
 
     try {
       setLoading(true);
-      let url = "http://localhost:5000/api/admin/players/pending";
+
+      // Use live backend URL from env variable
+      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+      let url = `${apiUrl}/api/admin/players/pending`;
       if (viewMode === "all") {
-        url = "http://localhost:5000/api/admin/players/all";
+        url = `${apiUrl}/api/admin/players/all`;
       }
 
       const res = await fetch(url, {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       });
 
       if (res.status === 401 || res.status === 403) {
@@ -131,9 +137,12 @@ const Dashboard = () => {
     }
 
     try {
+      // Use live backend URL
+      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
       await Promise.all(
         selectedPlayers.map(id =>
-          fetch(`http://localhost:5000/api/admin/player/${id}/status`, {
+          fetch(`${apiUrl}/api/admin/player/${id}/status`, {
             method: "PATCH",
             headers: {
               Authorization: `Bearer ${token}`,
@@ -152,7 +161,8 @@ const Dashboard = () => {
 
   const approvePlayer = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/admin/player/${id}/status`, {
+      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      await fetch(`${apiUrl}/api/admin/player/${id}/status`, {
         method: "PATCH",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -168,7 +178,8 @@ const Dashboard = () => {
 
   const rejectPlayer = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/admin/player/${id}/status`, {
+      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      await fetch(`${apiUrl}/api/admin/player/${id}/status`, {
         method: "PATCH",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -261,10 +272,9 @@ const Dashboard = () => {
       </aside>
 
       <main className="main-content">
-        {/* Fixed Top Bar - Perfect Spacing */}
+        {/* Top Bar - Fixed Layout */}
         <div className="top-bar">
           <h2>Player Management</h2>
-
           <div className="top-controls">
             <div className="tabs-group">
               <button
@@ -297,28 +307,28 @@ const Dashboard = () => {
         </div>
 
         {/* Search & Filters */}
-          <div className="filters-container">
-            <input
-              type="text"
-              className="search-box"
-              placeholder="Search by name, phone, or @instagram..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-            <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className="filter-select">
-              <option value="all">All Roles</option>
-              <option value="Batsman">Batsman</option>
-              <option value="Bowler">Bowler</option>
-              <option value="All-Rounder">All-Rounder</option>
-              <option value="Wicketkeeper">Wicketkeeper</option>
-            </select>
-            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="filter-select">
-              <option value="all">All Status</option>
-              <option value="PENDING">Pending</option>
-              <option value="APPROVED">Approved</option>
-              <option value="REJECTED">Rejected</option>
-            </select>
-          </div>
+        <div className="filters-container">
+          <input
+            type="text"
+            className="search-box"
+            placeholder="Search by name, phone, or @instagram..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className="filter-select">
+            <option value="all">All Roles</option>
+            <option value="Batsman">Batsman</option>
+            <option value="Bowler">Bowler</option>
+            <option value="All-Rounder">All-Rounder</option>
+            <option value="Wicketkeeper">Wicketkeeper</option>
+          </select>
+          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="filter-select">
+            <option value="all">All Status</option>
+            <option value="PENDING">Pending</option>
+            <option value="APPROVED">Approved</option>
+            <option value="REJECTED">Rejected</option>
+          </select>
+        </div>
 
         {/* Bulk Actions */}
         {isPendingMode && selectedPlayers.length > 0 && (
@@ -373,7 +383,7 @@ const Dashboard = () => {
                     <td>
                       <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                         <img
-                          src={`http://localhost:5000${player.photoUrl}`}
+                          src={`${import.meta.env.VITE_API_URL || "http://localhost:5000"}${player.photoUrl}`}
                           alt={player.fullName}
                           style={{
                             width: "50px",
@@ -446,7 +456,7 @@ const Dashboard = () => {
               <button className="modal-close-btn" onClick={() => setSelectedPlayer(null)}>×</button>
               <div className="modal-header">
                 <img
-                  src={`http://localhost:5000${selectedPlayer.photoUrl}`}
+                  src={`${import.meta.env.VITE_API_URL || "http://localhost:5000"}${selectedPlayer.photoUrl}`}
                   alt={selectedPlayer.fullName}
                   className="modal-player-photo"
                 />
@@ -481,7 +491,7 @@ const Dashboard = () => {
                 <div className="modal-section">
                   <strong>Aadhaar Photo:</strong>
                   <img
-                    src={`http://localhost:5000${selectedPlayer.aadhaarPhotoUrl}`}
+                    src={`${import.meta.env.VITE_API_URL || "http://localhost:5000"}${selectedPlayer.aadhaarPhotoUrl}`}
                     alt="Aadhaar"
                     className="modal-aadhaar-photo"
                   />

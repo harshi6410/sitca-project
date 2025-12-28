@@ -1,12 +1,12 @@
 {
   "name": "backend",
-  "version": "1.0.1",
-  "description": "SITCA 2025 Backend - Cricket League",
+  "version": "1.0.0",
+  "description": "Cricket League Backend",
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js",
+    "start": "prisma generate && node index.js",
+    "dev": "prisma generate && nodemon index.js",
     "prisma": "prisma"
   },
   "dependencies": {

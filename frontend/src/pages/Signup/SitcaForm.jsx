@@ -41,84 +41,89 @@ const SitcaForm = () => {
     }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setMessage("");
-    setLoading(true);
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setMessage("");
+  setLoading(true);
 
-    if (!formData.declaration) {
-      alert("Please accept the declaration");
-      setLoading(false);
-      return;
-    }
+  // Check declaration
+  if (!formData.declaration) {
+    alert("Please accept the declaration");
+    setLoading(false);
+    return;
+  }
 
-    const formDataToSend = new FormData();
+  // Prepare FormData
+  const formDataToSend = new FormData();
 
-    // Append all text fields
-    formDataToSend.append("fullName", formData.fullName);
-    formDataToSend.append("dob", formData.dob);
-    formDataToSend.append("aadhaarNumber", formData.aadhaarNumber || "");
-    formDataToSend.append("primaryPhone", formData.primaryPhone);
-    formDataToSend.append("alternatePhone", formData.alternatePhone || "");
-    formDataToSend.append("bloodGroup", formData.bloodGroup);
-    formDataToSend.append("medicalConditions", formData.medicalConditions || "");
-    formDataToSend.append("primaryRole", formData.primaryRole);
-    formDataToSend.append("battingProfile", formData.battingProfile || "");
-    formDataToSend.append("bowlingStyle", formData.bowlingStyle || "");
-    formDataToSend.append("allRounderType", formData.allRounderType || "");
-    formDataToSend.append("shirtSize", formData.shirtSize);
-    formDataToSend.append("pantSize", formData.pantSize);
-    formDataToSend.append("previousLeagues", formData.previousLeagues || "");
-    formDataToSend.append("instagram", formData.instagram);
+  // Append all text fields
+  formDataToSend.append("fullName", formData.fullName);
+  formDataToSend.append("dob", formData.dob);
+  formDataToSend.append("aadhaarNumber", formData.aadhaarNumber || "");
+  formDataToSend.append("primaryPhone", formData.primaryPhone);
+  formDataToSend.append("alternatePhone", formData.alternatePhone || "");
+  formDataToSend.append("bloodGroup", formData.bloodGroup);
+  formDataToSend.append("medicalConditions", formData.medicalConditions || "");
+  formDataToSend.append("primaryRole", formData.primaryRole);
+  formDataToSend.append("battingProfile", formData.battingProfile || "");
+  formDataToSend.append("bowlingStyle", formData.bowlingStyle || "");
+  formDataToSend.append("allRounderType", formData.allRounderType || "");
+  formDataToSend.append("shirtSize", formData.shirtSize);
+  formDataToSend.append("pantSize", formData.pantSize);
+  formDataToSend.append("previousLeagues", formData.previousLeagues || "");
+  formDataToSend.append("instagram", formData.instagram);
 
-    // Append files
-    if (photo) formDataToSend.append("photo", photo);
-    if (aadhaarPhoto) formDataToSend.append("aadhaarPhoto", aadhaarPhoto);
+  // Append files
+  if (photo) formDataToSend.append("photo", photo);
+  if (aadhaarPhoto) formDataToSend.append("aadhaarPhoto", aadhaarPhoto);
 
-    try {
-      const res = await fetch("http://localhost:5000/api/player/register-public", {
-        method: "POST",
-        body: formDataToSend,
+  try {
+    // Use live backend URL from env variable
+    const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+    const res = await fetch(`${apiUrl}/api/player/register-public`, {
+      method: "POST",
+      body: formDataToSend,
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      setMessage("Registration successful! Your details are pending admin approval.");
+      alert("Thank you! Your registration has been submitted successfully.");
+
+      // Reset form completely
+      setFormData({
+        fullName: "",
+        dob: "",
+        aadhaarNumber: "",
+        primaryPhone: "",
+        alternatePhone: "",
+        bloodGroup: "",
+        medicalConditions: "",
+        primaryRole: "",
+        battingProfile: "",
+        bowlingStyle: "",
+        allRounderType: "",
+        shirtSize: "Medium",
+        pantSize: "",
+        previousLeagues: "",
+        instagram: "",
+        declaration: false,
       });
-
-      const data = await res.json();
-
-      if (res.ok) {
-        setMessage("Registration successful! Your details are pending admin approval.");
-        alert("Thank you! Your registration has been submitted successfully.");
-        // Optional: Reset form
-        setFormData({
-          fullName: "",
-          dob: "",
-          aadhaarNumber: "",
-          primaryPhone: "",
-          alternatePhone: "",
-          bloodGroup: "",
-          medicalConditions: "",
-          primaryRole: "",
-          battingProfile: "",
-          bowlingStyle: "",
-          allRounderType: "",
-          shirtSize: "Medium",
-          pantSize: "",
-          previousLeagues: "",
-          instagram: "",
-          declaration: false,
-        });
-        setPhoto(null);
-        setAadhaarPhoto(null);
-      } else {
-        setMessage(data.message || "Registration failed. Please try again.");
-        alert(data.message || "Something went wrong.");
-      }
-    } catch (err) {
-      console.error("Submission error:", err);
-      setMessage("Network error. Please check your connection and try again.");
-      alert("Server not reachable. Please try later.");
-    } finally {
-      setLoading(false);
+      setPhoto(null);
+      setAadhaarPhoto(null);
+    } else {
+      setMessage(data.message || "Registration failed. Please try again.");
+      alert(data.message || "Something went wrong.");
     }
-  };
+  } catch (err) {
+    console.error("Submission error:", err);
+    setMessage("Network error. Please check your connection and try again.");
+    alert("Server not reachable. Please try later.");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="sitca-container">

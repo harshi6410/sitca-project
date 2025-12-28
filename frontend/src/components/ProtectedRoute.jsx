@@ -11,7 +11,7 @@ const ProtectedRoute = ({ children }) => {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  // If token exists, render the protected page
+  // If token exists, render the protected page, new version
   return children;
 };
 

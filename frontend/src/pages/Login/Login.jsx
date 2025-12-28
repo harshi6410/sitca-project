@@ -19,12 +19,14 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const res = await fetch("/api/auth/login", {  // Uses proxy — no hardcoded localhost
+      // Use live backend URL from env (VITE_API_URL) - fallback for local dev
+      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const res = await fetch(`${apiUrl}/api/auth/login`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email, password })
+        body: JSON.stringify({ email, password }),
       });
 
       const data = await res.json();
@@ -60,5 +62,53 @@ const Login = () => {
             {error}
           </div>
         )}
+
+        <div className="input-group">
+          <FaUser className="input-icon" />
+          <input
+            type="text"
+            placeholder="Email / Mobile Number"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={loading}
+          />
+        </div>
+
+        <div className="input-group">
+          <FaLock className="input-icon" />
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            disabled={loading}
+          />
+          <span
+            className="show-btn"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? "Hide" : "Show"}
+          </span>
+        </div>
+
+        <div className="options">
+          <label className="remember">
+            <input type="checkbox" disabled={loading} />
+            Remember me
+          </label>
+          <a href="#" className="forgot">Forgot Password?</a>
+        </div>
+
+        <button
+          className="login-btn"
+          onClick={handleLogin}
+          disabled={loading}
+        >
+          {loading ? "Logging in..." : "Log In"}
+        </button>
+      </div>
+    </div>
+  );
+};
 
 export default Login;

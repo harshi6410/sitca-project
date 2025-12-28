@@ -19,7 +19,7 @@ const Login = () => {
     setLoading(true);
 
     try {
-      // Use live backend URL from env (VITE_API_URL) - fallback for local dev
+      // Use live backend URL from env variable
       const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
       const res = await fetch(`${apiUrl}/api/auth/login`, {
         method: "POST",
@@ -37,11 +37,9 @@ const Login = () => {
         return;
       }
 
-      // Store token and role
       localStorage.setItem("token", data.token);
       localStorage.setItem("role", data.user.role);
 
-      // Redirect to intended page or dashboard
       const from = location.state?.from?.pathname || "/dashboard";
       navigate(from, { replace: true });
     } catch (err) {
@@ -56,7 +54,6 @@ const Login = () => {
       <div className="login-card">
         <h2 className="title">Admin Login</h2>
 
-        {/* Error Message */}
         {error && (
           <div className="error-message">
             {error}

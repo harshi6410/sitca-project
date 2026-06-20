@@ -385,10 +385,8 @@ export default function Home() {
                 <tr><td>1</td><td className="highlight-name">George Stephen</td><td>President</td><td>Coimbatore</td></tr>
                 <tr><td>2</td><td className="highlight-name">Aravinthan</td><td>Secretary</td><td>Coimbatore</td></tr>
                 <tr><td>3</td><td className="highlight-name">Dhanush Kumar</td><td>Treasurer</td><td>Coimbatore</td></tr>
-                <tr><td>4</td><td className="highlight-name">Dilip Kumar</td><td>Member</td><td>Coimbatore</td></tr>
                 <tr><td>5</td><td className="highlight-name">Sridevi</td><td>Member</td><td>Coimbatore</td></tr>
                 <tr><td>6</td><td className="highlight-name">Vijesh</td><td>Member</td><td>Coimbatore</td></tr>
-                <tr><td>7</td><td className="highlight-name">Ranjith</td><td>Member</td><td>Coimbatore</td></tr>
               </tbody>
             </table>
           </motion.div>
